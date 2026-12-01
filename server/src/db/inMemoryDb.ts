@@ -19,7 +19,13 @@ import type {
   WorkDoneReport
 } from '../types/index.ts';
 
-const DB_FILE_PATH = path.join(process.cwd(), 'data', 'civic_db.json');
+const LOCAL_DB_PATH = fs.existsSync(path.join(process.cwd(), 'data', 'civic_db.json'))
+  ? path.join(process.cwd(), 'data', 'civic_db.json')
+  : path.join(process.cwd(), 'server', 'data', 'civic_db.json');
+
+const DB_WRITE_PATH = process.env.VERCEL
+  ? path.join('/tmp', 'civic_db.json')
+  : path.join(process.cwd(), 'data', 'civic_db.json');
 
 class DatabaseStore {
   users: Map<string, User> = new Map();
@@ -51,8 +57,8 @@ class DatabaseStore {
         notifications: Array.from(this.notifications.entries()),
         feedbacks: Array.from(this.feedbacks.entries()),
       };
-      fs.mkdirSync(path.dirname(DB_FILE_PATH), { recursive: true });
-      fs.writeFileSync(DB_FILE_PATH, JSON.stringify(dump, null, 2), 'utf8');
+      fs.mkdirSync(path.dirname(DB_WRITE_PATH), { recursive: true });
+      fs.writeFileSync(DB_WRITE_PATH, JSON.stringify(dump, null, 2), 'utf8');
     } catch (err) {
       // In tests or restricted envs, fail silently
     }
@@ -60,8 +66,11 @@ class DatabaseStore {
 
   private loadFromDisk() {
     try {
-      if (fs.existsSync(DB_FILE_PATH)) {
-        const raw = fs.readFileSync(DB_FILE_PATH, 'utf8');
+      const readPath = process.env.VERCEL && fs.existsSync(DB_WRITE_PATH)
+        ? DB_WRITE_PATH
+        : LOCAL_DB_PATH;
+      if (fs.existsSync(readPath)) {
+        const raw = fs.readFileSync(readPath, 'utf8');
         const data = JSON.parse(raw);
         if (data.users) {
           data.users.forEach(([k, v]: [string, User]) => this.users.set(k, v));

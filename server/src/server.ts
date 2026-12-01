@@ -143,8 +143,8 @@ app.use((err: any, _req: express.Request, res: express.Response, _next: express.
   });
 });
 
-// Start Server
-if (process.env.NODE_ENV !== 'test') {
+// Start Server (Skipped in test or serverless environments like Vercel)
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   app.listen(config.PORT, () => {
     console.log(`\n========================================================`);
     console.log(`🚀 CivicPulse AI Backend running on port ${config.PORT}`);
