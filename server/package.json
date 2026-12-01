@@ -4,6 +4,9 @@
   "description": "CivicPulse AI - Intelligent Civic Issue Reporting Backend API",
   "main": "src/server.ts",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node --experimental-strip-types src/server.ts",
     "dev": "node --experimental-strip-types --watch src/server.ts",

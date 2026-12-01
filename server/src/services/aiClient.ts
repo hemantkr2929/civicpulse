@@ -44,20 +44,19 @@ export interface AnalysisResult {
 }
 
 export class AiServiceClient {
-  private baseUrl: string;
-
-  constructor() {
-    this.baseUrl = config.AI_SERVICE_URL;
+  private getBaseUrl(): string {
+    return process.env.AI_SERVICE_URL || config.AI_SERVICE_URL || 'http://localhost:8000';
   }
 
   async analyzeComplaint(input: AnalysisInput): Promise<AnalysisResult> {
     try {
-      // Attempt to invoke the Python FastAPI microservice
+      // Attempt to invoke the Python FastAPI microservice (bound at runtime via AI_SERVICE_URL)
+      const baseUrl = this.getBaseUrl();
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2500);
 
       const [classRes, dupRes, priorityRes] = await Promise.all([
-        fetch(`${this.baseUrl}/api/v1/ai/classify-image`, {
+        fetch(new URL('/api/v1/ai/classify-image', baseUrl), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -68,7 +67,7 @@ export class AiServiceClient {
           signal: controller.signal,
         }).then((r) => (r.ok ? r.json() : null)),
 
-        fetch(`${this.baseUrl}/api/v1/ai/check-duplicates`, {
+        fetch(new URL('/api/v1/ai/check-duplicates', baseUrl), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -82,7 +81,7 @@ export class AiServiceClient {
           signal: controller.signal,
         }).then((r) => (r.ok ? r.json() : null)),
 
-        fetch(`${this.baseUrl}/api/v1/ai/predict-priority`, {
+        fetch(new URL('/api/v1/ai/predict-priority', baseUrl), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
