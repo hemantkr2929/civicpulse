@@ -1,0 +1,610 @@
+{
+  "users": [
+    [
+      "usr-citizen-001",
+      {
+        "id": "usr-citizen-001",
+        "email": "citizen@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "राहुल वर्मा (Rahul Verma)",
+        "phoneNumber": "+91 98180 12345",
+        "role": "CITIZEN",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-staff-001",
+      {
+        "id": "usr-staff-001",
+        "email": "officer.pwd@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "Er. आलोक शर्मा (AE, PWD सिविल निर्माण, कवि नगर ज़ोन)",
+        "phoneNumber": "+91 98180 67890",
+        "role": "STAFF",
+        "departmentId": "dept-roads-001",
+        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-staff-002",
+      {
+        "id": "usr-staff-002",
+        "email": "officer.health@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "राजेश यादव (सफाई व स्वास्थ्य निरीक्षक, वसुंधरा ज़ोन)",
+        "phoneNumber": "+91 98180 67891",
+        "role": "STAFF",
+        "departmentId": "dept-sanitation-002",
+        "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-staff-003",
+      {
+        "id": "usr-staff-003",
+        "email": "officer.lighting@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "Er. पूजा वर्मा (JE, स्ट्रीट लाइट व विद्युत अनुभाग, सिटी ज़ोन)",
+        "phoneNumber": "+91 98180 67892",
+        "role": "STAFF",
+        "departmentId": "dept-lighting-004",
+        "avatarUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-staff-004",
+      {
+        "id": "usr-staff-004",
+        "email": "officer.water@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "सुनील कुमार (सुपरवाइजर, जल कल व सीवर शाखा, विजयनगर ज़ोन)",
+        "phoneNumber": "+91 98180 67893",
+        "role": "STAFF",
+        "departmentId": "dept-water-003",
+        "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-staff-005",
+      {
+        "id": "usr-staff-005",
+        "email": "officer.encroach@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "अमित सिंह (उप-निरीक्षक, अतिक्रमण रोधी दस्ता, मोहन नगर ज़ोन)",
+        "phoneNumber": "+91 98180 67894",
+        "role": "STAFF",
+        "departmentId": "dept-encroachment-006",
+        "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-staff-006",
+      {
+        "id": "usr-staff-006",
+        "email": "officer.horticulture@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "दीपक भारद्वाज (उद्यान निरीक्षक व पर्यावरण दल, कवि नगर ज़ोन)",
+        "phoneNumber": "+91 98180 67895",
+        "role": "STAFF",
+        "departmentId": "dept-roads-001",
+        "avatarUrl": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-staff-007",
+      {
+        "id": "usr-staff-007",
+        "email": "officer.roads.vijay@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "Er. विकास राणा (JE, लोक निर्माण अनुरक्षण, विजयनगर ज़ोन)",
+        "phoneNumber": "+91 98180 67896",
+        "role": "STAFF",
+        "departmentId": "dept-roads-001",
+        "avatarUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-staff-008",
+      {
+        "id": "usr-staff-008",
+        "email": "officer.drainage@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "मनोज तिवारी (नाला सफाई व जल निकासी सुपरवाइजर, मोहन नगर ज़ोन)",
+        "phoneNumber": "+91 98180 67897",
+        "role": "STAFF",
+        "departmentId": "dept-drainage-005",
+        "avatarUrl": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-admin-001",
+      {
+        "id": "usr-admin-001",
+        "email": "admin@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "प्रभारी अधिकारी (जन सुनवाई कक्ष व केंद्रीय कंट्रोल रूम, नवयुग मार्केट)",
+        "phoneNumber": "+91 98180 99999",
+        "role": "ADMIN",
+        "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-superadmin-001",
+      {
+        "id": "usr-superadmin-001",
+        "email": "commissioner@ghaziabad.gov.in",
+        "passwordHash": "6d363c7b1253629b27eb1c9e8a97b5ed:4afc42a62efcf73f8da7bffae6b3a61b62d03331fe2c706db2b136a11db1748d661e8f057d8c1dc4077cd471485bf054d427e1b8ba4a5602c5c2880be47f0a8c",
+        "fullName": "नगर आयुक्त (Municipal Commissioner, GNN)",
+        "phoneNumber": "+91 98180 00000",
+        "role": "SUPER_ADMIN",
+        "avatarUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:18:08.918Z",
+        "updatedAt": "2026-11-24T19:18:08.918Z"
+      }
+    ],
+    [
+      "usr-guest-34845b",
+      {
+        "id": "usr-guest-34845b",
+        "email": "usr-guest-34845b@citizen.guest",
+        "passwordHash": "",
+        "fullName": "hemant",
+        "phoneNumber": "6867644378",
+        "role": "CITIZEN",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+        "isActive": true,
+        "createdAt": "2026-11-24T19:25:03.044Z",
+        "updatedAt": "2026-11-24T19:25:03.044Z"
+      }
+    ],
+    [
+      "usr-test-field-01",
+      {
+        "id": "usr-test-field-01",
+        "email": "test.field.officer@ghaziabad.gov.in",
+        "passwordHash": "dummy_hash",
+        "fullName": "Er. रोहित गुप्ता (सहायक अभियंता)",
+        "phoneNumber": "+91 98180 11223",
+        "role": "STAFF",
+        "departmentId": "dept-roads-001",
+        "isActive": true,
+        "createdAt": "2026-11-30T02:48:52.954Z",
+        "updatedAt": "2026-11-30T02:48:52.954Z"
+      }
+    ]
+  ],
+  "departments": [
+    [
+      "dept-roads-001",
+      {
+        "id": "dept-roads-001",
+        "code": "GNN-ROADS",
+        "name": "Civil Works & Road Maintenance (PWD)",
+        "nameHindi": "निर्माण एवं सड़क अनुरक्षण अनुभाग",
+        "description": "सड़कों के गड्ढों की मरम्मत, डामरीकरण, मुख्य मार्गों का सुदृढ़ीकरण एवं खतरनाक सड़क अवरोधों का त्वरित निस्तारण।",
+        "email": "roads@ghaziabad.gov.in",
+        "phone": "0120-2790011",
+        "headName": "Er. एन. के. चौधरी (अधिशासी अभियंता निर्माण)",
+        "slaHours": 24,
+        "isActive": true,
+        "createdAt": "2026-11-30T02:48:52.935Z",
+        "updatedAt": "2026-11-30T02:48:52.935Z"
+      }
+    ],
+    [
+      "dept-sanitation-002",
+      {
+        "id": "dept-sanitation-002",
+        "code": "GNN-SANI",
+        "name": "Municipal Health & Solid Waste Management",
+        "nameHindi": "नगर स्वास्थ्य एवं ठोस अपशिष्ट प्रबंधन विभाग",
+        "description": "डोर-टू-डोर कूड़ा उठान, सार्वजनिक डलाबघरों की सफाई, अवैध कचरा संचय निस्तारण व स्वच्छ गाज़ियाबाद अभियान।",
+        "email": "health@ghaziabad.gov.in",
+        "phone": "0120-2790012",
+        "headName": "डॉ. मिथिलेश कुमार (नगर स्वास्थ्य अधिकारी)",
+        "slaHours": 12,
+        "isActive": true,
+        "createdAt": "2026-11-30T02:48:52.935Z",
+        "updatedAt": "2026-11-30T02:48:52.935Z"
+      }
+    ],
+    [
+      "dept-water-003",
+      {
+        "id": "dept-water-003",
+        "code": "GNN-WATER",
+        "name": "Ghaziabad Jal Kal Vibhag (Water Supply)",
+        "nameHindi": "जलकल विभाग (पेयजल आपूर्ति एवं सीवरेज)",
+        "description": "शुद्ध पेयजल आपूर्ति, राइजिंग मेन पाइपलाइन लीकेज मरम्मत, ट्यूबवेल मोटर खराबी एवं सीवर ओवरफ्लो समाधान।",
+        "email": "jalkal@ghaziabad.gov.in",
+        "phone": "0120-2790013",
+        "headName": "Er. आनंद त्रिपाठी (महाप्रबंधक जलकल)",
+        "slaHours": 12,
+        "isActive": true,
+        "createdAt": "2026-11-30T02:48:52.935Z",
+        "updatedAt": "2026-11-30T02:48:52.935Z"
+      }
+    ],
+    [
+      "dept-lighting-004",
+      {
+        "id": "dept-lighting-004",
+        "code": "GNN-LIGHT",
+        "name": "Street Lighting & Electrical Division",
+        "nameHindi": "पथ प्रकाश एवं विद्युत अनुभाग",
+        "description": "एलईडी स्ट्रीटलाइट सुधार, अंधेरे मार्गों पर नई लाइट व्यवस्था, झुके विद्युत पोल एवं नंगे तारों का सुरक्षित निस्तारण।",
+        "email": "lighting@ghaziabad.gov.in",
+        "phone": "0120-2790014",
+        "headName": "Er. वी. पी. सिंह (सहायक अभियंता पथ प्रकाश)",
+        "slaHours": 24,
+        "isActive": true,
+        "createdAt": "2026-11-30T02:48:52.935Z",
+        "updatedAt": "2026-11-30T02:48:52.935Z"
+      }
+    ],
+    [
+      "dept-drainage-005",
+      {
+        "id": "dept-drainage-005",
+        "code": "GNN-DRAN",
+        "name": "Stormwater Drainage & Flood Management",
+        "nameHindi": "जल निकासी एवं नाला प्रबंधन अनुभाग",
+        "description": "मुख्य नालों की डीसिल्टिंग, जलनिकासी अवरोधों की सफाई, बरसात में जलभराव नियंत्रण एवं पम्पिंग स्टेशन संचालन।",
+        "email": "drainage@ghaziabad.gov.in",
+        "phone": "0120-2790015",
+        "headName": "Er. संजय त्यागी (अधिशासी अभियंता जलनिकासी)",
+        "slaHours": 24,
+        "isActive": true,
+        "createdAt": "2026-11-30T02:48:52.935Z",
+        "updatedAt": "2026-11-30T02:48:52.935Z"
+      }
+    ],
+    [
+      "dept-encroachment-006",
+      {
+        "id": "dept-encroachment-006",
+        "code": "GNN-ENCR",
+        "name": "Anti-Encroachment & Enforcement Squad",
+        "nameHindi": "अतिक्रमण निवारण एवं प्रवर्तन दल",
+        "description": "फुटपाथ एवं मुख्य सड़कों से अवैध अतिक्रमण हटाना, सार्वजनिक मार्ग सुगम बनाना एवं संपत्ति सुरक्षा।",
+        "email": "enforcement@ghaziabad.gov.in",
+        "phone": "0120-2790016",
+        "headName": "कर्नल एस. के. शर्मा (प्रभारी प्रवर्तन दल)",
+        "slaHours": 48,
+        "isActive": true,
+        "createdAt": "2026-11-30T02:48:52.935Z",
+        "updatedAt": "2026-11-30T02:48:52.935Z"
+      }
+    ]
+  ],
+  "complaints": [
+    [
+      "cmp-b4f55ff4",
+      {
+        "id": "cmp-b4f55ff4",
+        "ticketNumber": "GNN-2026-001",
+        "title": "इंदिरापुरम स्वर्ण जयंती पार्क रोड पर पाइपलाइन लीकेज",
+        "description": "gdyhfhgjk",
+        "category": "WATER_LEAKAGE",
+        "priority": "MEDIUM",
+        "status": "CLOSED",
+        "citizenId": "usr-guest-34845b",
+        "departmentId": "dept-water-003",
+        "latitude": 28.642,
+        "longitude": 77.3685,
+        "address": "नीति खंड 1, इंदिरापुरम, गाज़ियाबाद",
+        "landmark": "रिवर हाइट्स के सामने",
+        "city": "गाज़ियाबाद (Ghaziabad)",
+        "zone": "वसुंधरा ज़ोन (Vasundhara Zone - वैशाली, इंदिरापुरम, कौशाम्बी)",
+        "wardNumber": "नगर निगम वार्ड",
+        "postalCode": "201001",
+        "isDuplicate": false,
+        "upvotesCount": 0,
+        "reopenCount": 0,
+        "slaDeadline": "2026-11-26T19:25:03.137Z",
+        "createdAt": "2026-11-24T19:25:03.044Z",
+        "updatedAt": "2026-11-24T19:39:25.746Z",
+        "workDoneReport": {
+          "actionTaken": "मौके पर मरम्मत/सफाई कार्य सफलता पूर्वक पूर्ण किया गया।",
+          "notes": "गाज़ियाबाद नगर निगम विभागीय टीम द्वारा स्थल का पूर्ण निवारण कर दिया गया है। सड़क/सफाई सामान्य व सुगम।",
+          "staffName": "सुनील कुमार (सुपरवाइजर, जल कल व सीवर शाखा, विजयनगर ज़ोन)",
+          "staffRole": "STAFF",
+          "evidenceImageUrl": "https://images.unsplash.com/photo-1584467735871-8e85353a8413?w=800",
+          "completedAt": "2026-11-24T19:38:07.922Z"
+        },
+        "resolvedAt": "2026-11-24T19:38:07.922Z",
+        "closedAt": "2026-11-24T19:39:25.746Z"
+      }
+    ],
+    [
+      "cmp-test-001",
+      {
+        "id": "cmp-test-001",
+        "ticketNumber": "GNN-2026-TEST01",
+        "title": "राजनगर एक्सटेंशन में सड़क गड्ढा",
+        "description": "सड़क पर गहरा गड्ढा है। तत्काल मरम्मत आवश्यक है।",
+        "category": "POTHOLE",
+        "priority": "HIGH",
+        "status": "SUBMITTED",
+        "citizenId": "usr-citizen-001",
+        "departmentId": "dept-roads-001",
+        "latitude": 28.7041,
+        "longitude": 77.4422,
+        "address": "राजनगर एक्सटेंशन, गाज़ियाबाद",
+        "zone": "कवि नगर ज़ोन (Kavi Nagar)",
+        "wardNumber": "वार्ड 48",
+        "postalCode": "201017",
+        "isDuplicate": false,
+        "upvotesCount": 6,
+        "reopenCount": 0,
+        "createdAt": "2026-11-30T02:48:52.954Z",
+        "updatedAt": "2026-11-30T02:48:52.954Z",
+        "slaDeadline": "2026-12-01T02:48:52.954Z",
+        "workDoneReport": {
+          "actionTaken": "सड़क गड्ढे का बिटुमिन पैचवर्क पूर्ण",
+          "notes": "कवि नगर ज़ोन सड़क मरम्मत दल द्वारा गड्ढा भरा गया।",
+          "staffName": "Er. आलोक शर्मा (सहायक अभियंता)",
+          "evidenceImageUrl": "https://images.unsplash.com/photo-1584467735871-8e85353a8413?w=800",
+          "completedAt": "2026-11-30T02:48:52.954Z"
+        }
+      }
+    ],
+    [
+      "cmp-test-dup",
+      {
+        "id": "cmp-test-dup",
+        "ticketNumber": "GNN-2026-TESTDUP",
+        "title": "राजनगर एक्सटेंशन में सड़क गड्ढा (डुप्लीकेट)",
+        "description": "वही गड्ढा दोबारा रिपोर्ट किया गया",
+        "category": "POTHOLE",
+        "priority": "HIGH",
+        "status": "CLOSED",
+        "citizenId": "usr-citizen-001",
+        "latitude": 28.7042,
+        "longitude": 77.4423,
+        "isDuplicate": true,
+        "isMerged": true,
+        "mergedIntoComplaintId": "cmp-test-001",
+        "upvotesCount": 0,
+        "reopenCount": 0,
+        "createdAt": "2026-11-30T02:48:52.954Z",
+        "updatedAt": "2026-11-30T02:48:52.954Z"
+      }
+    ]
+  ],
+  "complaintImages": [
+    [
+      "img-b6031cdd",
+      {
+        "id": "img-b6031cdd",
+        "complaintId": "cmp-b4f55ff4",
+        "url": "https://images.unsplash.com/photo-1542013936693-884638332954?w=800",
+        "caption": "Citizen uploaded evidence photo",
+        "isResolution": false,
+        "createdAt": "2026-11-24T19:25:03.044Z"
+      }
+    ],
+    [
+      "img-3c5386b9",
+      {
+        "id": "img-3c5386b9",
+        "complaintId": "cmp-b4f55ff4",
+        "url": "https://images.unsplash.com/photo-1584467735871-8e85353a8413?w=800",
+        "caption": "Resolution proof photo uploaded by staff",
+        "isResolution": true,
+        "createdAt": "2026-11-24T19:38:07.922Z"
+      }
+    ],
+    [
+      "img-01754cb9",
+      {
+        "id": "img-01754cb9",
+        "complaintId": "cmp-test-001",
+        "url": "https://images.unsplash.com/photo-1584467735871-8e85353a8413?w=800",
+        "caption": "Resolution proof photo uploaded by staff",
+        "isResolution": true,
+        "createdAt": "2026-11-26T20:56:26.165Z"
+      }
+    ]
+  ],
+  "complaintAssignments": [
+    [
+      "asg-595e587b",
+      {
+        "id": "asg-595e587b",
+        "complaintId": "cmp-b4f55ff4",
+        "staffId": "usr-staff-004",
+        "assignedById": "usr-admin-001",
+        "notes": "प्राथमिकता: MEDIUM। कृपया तत्काल मौके पर पहुंचकर कार्य प्रारंभ करें एवं समाधान फोटो अपलोड करें।",
+        "isActive": true,
+        "assignedAt": "2026-11-24T19:26:50.613Z"
+      }
+    ],
+    [
+      "asg-119966bc",
+      {
+        "id": "asg-119966bc",
+        "complaintId": "cmp-test-001",
+        "staffId": "usr-staff-001",
+        "assignedById": "usr-admin-001",
+        "notes": "प्राथमिकता: HIGH। कृपया तत्काल मौके पर पहुंचकर कार्य प्रारंभ करें एवं समाधान फोटो अपलोड करें।",
+        "isActive": true,
+        "assignedAt": "2026-11-26T20:55:37.464Z"
+      }
+    ]
+  ],
+  "complaintStatusHistories": [
+    [
+      "csh-dbd3b56f",
+      {
+        "id": "csh-dbd3b56f",
+        "complaintId": "cmp-b4f55ff4",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "changedById": "usr-guest-34845b",
+        "notes": "Complaint submitted with GPS coordinates and photographic evidence.",
+        "createdAt": "2026-11-24T19:25:03.044Z"
+      }
+    ],
+    [
+      "csh-a26ca9b5",
+      {
+        "id": "csh-a26ca9b5",
+        "complaintId": "cmp-b4f55ff4",
+        "fromStatus": "SUBMITTED",
+        "toStatus": "AI_ANALYSIS",
+        "changedById": "usr-guest-34845b",
+        "notes": "AI Analyzed: Predicted category WATER_LEAKAGE (88%), Priority MEDIUM. Unique report verified.",
+        "createdAt": "2026-11-24T19:25:04.137Z"
+      }
+    ],
+    [
+      "csh-ca8e2fe1",
+      {
+        "id": "csh-ca8e2fe1",
+        "complaintId": "cmp-b4f55ff4",
+        "fromStatus": "VERIFIED",
+        "toStatus": "ASSIGNED",
+        "changedById": "usr-admin-001",
+        "notes": "नियंत्रण कक्ष द्वारा अधिकारी को असाइन: सुनील कुमार (सुपरवाइजर, जल कल व सीवर शाखा, विजयनगर ज़ोन)। प्राथमिकता: MEDIUM। कृपया तत्काल मौके पर पहुंचकर कार्य प्रारंभ करें एवं समाधान फोटो अपलोड करें।",
+        "createdAt": "2026-11-24T19:26:50.613Z"
+      }
+    ],
+    [
+      "csh-108dfa4c",
+      {
+        "id": "csh-108dfa4c",
+        "complaintId": "cmp-b4f55ff4",
+        "fromStatus": "IN_PROGRESS",
+        "toStatus": "RESOLVED",
+        "changedById": "usr-staff-004",
+        "notes": "Work Done Report: मौके पर मरम्मत/सफाई कार्य सफलता पूर्वक पूर्ण किया गया।. गाज़ियाबाद नगर निगम विभागीय टीम द्वारा स्थल का पूर्ण निवारण कर दिया गया है। सड़क/सफाई सामान्य व सुगम।",
+        "createdAt": "2026-11-24T19:38:07.922Z"
+      }
+    ],
+    [
+      "csh-4f2d9a06",
+      {
+        "id": "csh-4f2d9a06",
+        "complaintId": "cmp-b4f55ff4",
+        "fromStatus": "RESOLVED",
+        "toStatus": "CLOSED",
+        "changedById": "usr-guest-34845b",
+        "notes": "नागरिक द्वारा समाधान की पुष्टि कर शिकायत बंद (CLOSED) की गई।",
+        "createdAt": "2026-11-24T19:39:25.746Z"
+      }
+    ],
+    [
+      "csh-5d30c227",
+      {
+        "id": "csh-5d30c227",
+        "complaintId": "cmp-test-001",
+        "fromStatus": "SUBMITTED",
+        "toStatus": "ASSIGNED",
+        "changedById": "usr-admin-001",
+        "notes": "नियंत्रण कक्ष द्वारा अधिकारी को असाइन: Er. आलोक शर्मा (AE, PWD सिविल निर्माण, कवि नगर ज़ोन)। प्राथमिकता: HIGH। कृपया तत्काल मौके पर पहुंचकर कार्य प्रारंभ करें एवं समाधान फोटो अपलोड करें।",
+        "createdAt": "2026-11-26T20:55:37.464Z"
+      }
+    ],
+    [
+      "csh-2000b84e",
+      {
+        "id": "csh-2000b84e",
+        "complaintId": "cmp-test-001",
+        "fromStatus": "ASSIGNED",
+        "toStatus": "IN_PROGRESS",
+        "changedById": "usr-staff-002",
+        "notes": "विभागीय फील्ड टीम मौके पर पहुंची। मरम्मत/सफाई कार्य प्रारंभ कर दिया गया है।",
+        "createdAt": "2026-11-26T20:56:20.018Z"
+      }
+    ],
+    [
+      "csh-fb01a9ee",
+      {
+        "id": "csh-fb01a9ee",
+        "complaintId": "cmp-test-001",
+        "fromStatus": "IN_PROGRESS",
+        "toStatus": "RESOLVED",
+        "changedById": "usr-staff-002",
+        "notes": "Work Done Report: मौके पर मरम्मत/सफाई कार्य सफलता पूर्वक पूर्ण किया गया।. गाज़ियाबाद नगर निगम विभागीय टीम द्वारा स्थल का पूर्ण निवारण कर दिया गया है। सड़क/सफाई सामान्य व सुगम।",
+        "createdAt": "2026-11-26T20:56:26.165Z"
+      }
+    ]
+  ],
+  "aiPredictions": [
+    [
+      "aip-6dcf5cce",
+      {
+        "id": "aip-6dcf5cce",
+        "complaintId": "cmp-b4f55ff4",
+        "modelVersion": "CivicPulse-Ensemble-v2.4.1 (Integrated)",
+        "predictedCategory": "WATER_LEAKAGE",
+        "categoryConfidence": 0.88,
+        "detectedObjects": [
+          {
+            "label": "pressurized_pipe_burst",
+            "confidence": 0.91,
+            "box_2d": [
+              0.3,
+              0.35,
+              0.65,
+              0.75
+            ],
+            "area_ratio": 0.14,
+            "severity_assessment": "Active high-flow water loss originating from distribution pipe rupture."
+          }
+        ],
+        "predictedPriority": "MEDIUM",
+        "priorityConfidence": 0.91,
+        "priorityFactors": [
+          {
+            "factor_name": "Base Domain Hazard (WATER_LEAKAGE)",
+            "weight": 20,
+            "contribution": "Baseline domain criticality for WATER_LEAKAGE"
+          },
+          {
+            "factor_name": "Citizen Severity (3/5)",
+            "weight": 15,
+            "contribution": "Weighted citizen severity impact"
+          }
+        ],
+        "aiSummary": "[WATER_LEAKAGE] इंदिरापुरम स्वर्ण जयंती पार्क रोड पर पाइपलाइन लीकेज. Evaluated priority MEDIUM based on physical hazard, crowd risk, and severity rating.",
+        "isOverridden": false,
+        "createdAt": "2026-11-24T19:25:03.044Z"
+      }
+    ]
+  ],
+  "notifications": [],
+  "feedbacks": []
+}
