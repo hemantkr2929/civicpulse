@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { config } from './config/index.ts';
+import { db } from './db/inMemoryDb.ts';
 import authRoutes from './routes/authRoutes.ts';
 import complaintRoutes from './routes/complaintRoutes.ts';
 import departmentRoutes from './routes/departmentRoutes.ts';
@@ -114,6 +115,12 @@ app.get('/api-docs', (_req, res) => {
     </body>
     </html>
   `);
+});
+
+// Sync persisted data before handling API routes
+app.use('/api/v1', async (_req, _res, next) => {
+  await db.ensureReady();
+  next();
 });
 
 // API Routes

@@ -162,8 +162,14 @@ export const createComplaint = async (req: AuthenticatedRequest, res: Response):
       return;
     }
 
-    const complaintCount = db.complaints.size + 1;
-    const ticketNumber = `GNN-2026-${String(complaintCount).padStart(3, '0')}`;
+    // Generate unique non-colliding ticket number
+    const existingTickets = new Set(Array.from(db.complaints.values()).map((c) => c.ticketNumber));
+    let nextSeq = db.complaints.size + 1;
+    let ticketNumber = `GNN-2026-${String(nextSeq).padStart(3, '0')}`;
+    while (existingTickets.has(ticketNumber)) {
+      nextSeq += 1;
+      ticketNumber = `GNN-2026-${String(nextSeq).padStart(3, '0')}`;
+    }
     const complaintId = `cmp-${uuidv4().slice(0, 8)}`;
     const now = new Date().toISOString();
 
@@ -175,7 +181,7 @@ export const createComplaint = async (req: AuthenticatedRequest, res: Response):
         GARBAGE_ACCUMULATION: 'GNN-SANI',
         WATER_LEAKAGE: 'GNN-WATER',
         BROKEN_STREETLIGHT: 'GNN-LIGHT',
-        DRAINAGE_PROBLEM: 'GNN-DRAN',
+        DRAINAGE_PROBLEM: 'GNN-DRAIN',
         DAMAGED_INFRASTRUCTURE: 'GNN-ROADS',
       };
       const targetDeptCode = catToDeptCode[category || 'OTHER'];
@@ -326,16 +332,18 @@ export const createComplaint = async (req: AuthenticatedRequest, res: Response):
       id: notifId,
       userId: citizenId,
       title: `Complaint Registered: ${ticketNumber}`,
-      message: `Your report has been analyzed by AI and assigned priority ${finalPriority}. Status: ${newComplaint.status}.`,
+      message: `Your report has been registered and assigned priority ${finalPriority}. Status: ${newComplaint.status}.`,
       type: 'STATUS_UPDATE',
       complaintId,
       isRead: false,
       createdAt: now,
     });
 
+    await db.saveChanges();
+
     res.status(201).json({
       success: true,
-      message: 'Complaint submitted and analyzed by AI successfully.',
+      message: 'Complaint submitted and registered successfully.',
       data: buildComplaintResponse(newComplaint),
     });
   } catch (err: any) {
@@ -354,7 +362,7 @@ export const getComplaints = async (req: AuthenticatedRequest, res: Response): P
       citizenId,
       onlyAssignedToMe,
       page = '1',
-      limit = '50',
+      limit = '500',
     } = req.query;
 
     let items = Array.from(db.complaints.values());
@@ -409,7 +417,7 @@ export const getComplaints = async (req: AuthenticatedRequest, res: Response): P
     items.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
     const pageNum = parseInt(page as string, 10) || 1;
-    const limitNum = parseInt(limit as string, 10) || 50;
+    const limitNum = parseInt(limit as string, 10) || 500;
     const startIndex = (pageNum - 1) * limitNum;
     const paginatedItems = items.slice(startIndex, startIndex + limitNum).map(buildComplaintResponse);
 
@@ -520,7 +528,6 @@ export const updateComplaintStatus = async (req: AuthenticatedRequest, res: Resp
     }
 
     db.complaints.set(complaint.id, complaint);
-    db.saveToDisk();
 
     // Record status history
     const historyId = `csh-${uuidv4().slice(0, 8)}`;
@@ -546,6 +553,8 @@ export const updateComplaintStatus = async (req: AuthenticatedRequest, res: Resp
       isRead: false,
       createdAt: new Date().toISOString(),
     });
+
+    await db.saveChanges();
 
     res.status(200).json({
       success: true,
@@ -604,6 +613,8 @@ export const reopenComplaint = async (req: AuthenticatedRequest, res: Response):
       createdAt: new Date().toISOString(),
     });
 
+    await db.saveChanges();
+
     res.status(200).json({
       success: true,
       message: 'Complaint reopened and flagged for department re-inspection.',
@@ -626,6 +637,7 @@ export const upvoteComplaint = async (req: AuthenticatedRequest, res: Response):
     complaint.upvotesCount += 1;
     complaint.updatedAt = new Date().toISOString();
     db.complaints.set(complaint.id, complaint);
+    await db.saveChanges();
 
     res.status(200).json({
       success: true,
@@ -750,7 +762,7 @@ export const assignComplaint = async (req: AuthenticatedRequest, res: Response):
 
     complaint.updatedAt = new Date().toISOString();
     db.complaints.set(complaint.id, complaint);
-    db.saveToDisk();
+    await db.saveChanges();
 
     res.status(200).json({
       success: true,
@@ -810,7 +822,7 @@ export const mergeComplaints = async (req: AuthenticatedRequest, res: Response):
       createdAt: new Date().toISOString(),
     });
 
-    db.saveToDisk();
+    await db.saveChanges();
 
     res.status(200).json({
       success: true,
@@ -878,7 +890,7 @@ export const recordWorkDone = async (req: AuthenticatedRequest, res: Response): 
       createdAt: now,
     });
 
-    db.saveToDisk();
+    await db.saveChanges();
 
     res.json({
       success: true,
@@ -1036,7 +1048,7 @@ export const publicCitizenAction = async (req: Request, res: Response): Promise<
     }
 
     db.complaints.set(complaint.id, complaint);
-    db.saveToDisk();
+    await db.saveChanges();
 
     res.status(200).json({
       success: true,

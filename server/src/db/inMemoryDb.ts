@@ -27,6 +27,10 @@ const DB_WRITE_PATH = process.env.VERCEL
   ? path.join('/tmp', 'civic_db.json')
   : path.join(process.cwd(), 'data', 'civic_db.json');
 
+const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
+const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
+const KV_KEY = 'civicpulse_db_v1';
+
 class DatabaseStore {
   users: Map<string, User> = new Map();
   departments: Map<string, Department> = new Map();
@@ -38,29 +42,125 @@ class DatabaseStore {
   notifications: Map<string, Notification> = new Map();
   feedbacks: Map<string, Feedback> = new Map();
   refreshTokens: Map<string, RefreshToken> = new Map();
+  private lastDiskMtimeMs = 0;
 
   constructor() {
     this.seedInitialData();
     this.loadFromDisk();
   }
 
+  private serializeDump() {
+    return {
+      users: Array.from(this.users.entries()),
+      departments: Array.from(this.departments.entries()),
+      complaints: Array.from(this.complaints.entries()),
+      complaintImages: Array.from(this.complaintImages.entries()),
+      complaintAssignments: Array.from(this.complaintAssignments.entries()),
+      complaintStatusHistories: Array.from(this.complaintStatusHistories.entries()),
+      aiPredictions: Array.from(this.aiPredictions.entries()),
+      notifications: Array.from(this.notifications.entries()),
+      feedbacks: Array.from(this.feedbacks.entries()),
+    };
+  }
+
+  private applyDump(data: any) {
+    if (!data || typeof data !== 'object') return;
+    if (Array.isArray(data.users)) {
+      data.users.forEach(([k, v]: [string, User]) => this.users.set(k, v));
+    }
+    if (Array.isArray(data.complaints)) {
+      data.complaints.forEach(([k, v]: [string, Complaint]) => this.complaints.set(k, v));
+    }
+    if (Array.isArray(data.complaintStatusHistories)) {
+      data.complaintStatusHistories.forEach(([k, v]: [string, ComplaintStatusHistory]) =>
+        this.complaintStatusHistories.set(k, v)
+      );
+    }
+    if (Array.isArray(data.complaintAssignments)) {
+      data.complaintAssignments.forEach(([k, v]: [string, ComplaintAssignment]) =>
+        this.complaintAssignments.set(k, v)
+      );
+    }
+    if (Array.isArray(data.complaintImages)) {
+      data.complaintImages.forEach(([k, v]: [string, ComplaintImage]) =>
+        this.complaintImages.set(k, v)
+      );
+    }
+    if (Array.isArray(data.aiPredictions)) {
+      data.aiPredictions.forEach(([k, v]: [string, AiPrediction]) =>
+        this.aiPredictions.set(k, v)
+      );
+    }
+    if (Array.isArray(data.notifications)) {
+      data.notifications.forEach(([k, v]: [string, Notification]) =>
+        this.notifications.set(k, v)
+      );
+    }
+    if (Array.isArray(data.feedbacks)) {
+      data.feedbacks.forEach(([k, v]: [string, Feedback]) => this.feedbacks.set(k, v));
+    }
+  }
+
   public saveToDisk() {
     try {
-      const dump = {
-        users: Array.from(this.users.entries()),
-        departments: Array.from(this.departments.entries()),
-        complaints: Array.from(this.complaints.entries()),
-        complaintImages: Array.from(this.complaintImages.entries()),
-        complaintAssignments: Array.from(this.complaintAssignments.entries()),
-        complaintStatusHistories: Array.from(this.complaintStatusHistories.entries()),
-        aiPredictions: Array.from(this.aiPredictions.entries()),
-        notifications: Array.from(this.notifications.entries()),
-        feedbacks: Array.from(this.feedbacks.entries()),
-      };
+      const dump = this.serializeDump();
       fs.mkdirSync(path.dirname(DB_WRITE_PATH), { recursive: true });
       fs.writeFileSync(DB_WRITE_PATH, JSON.stringify(dump, null, 2), 'utf8');
+      this.lastDiskMtimeMs = fs.statSync(DB_WRITE_PATH).mtimeMs;
     } catch (err) {
       // In tests or restricted envs, fail silently
+    }
+  }
+
+  public async ensureReady(): Promise<void> {
+    if (KV_URL && KV_TOKEN) {
+      try {
+        const res = await fetch(`${KV_URL}/get/${KV_KEY}`, {
+          headers: { Authorization: `Bearer ${KV_TOKEN}` },
+        });
+        if (res.ok) {
+          const json: any = await res.json();
+          if (json?.result) {
+            const parsed = typeof json.result === 'string' ? JSON.parse(json.result) : json.result;
+            this.applyDump(parsed);
+            return;
+          }
+        }
+      } catch {
+        // Fallback cleanly to local/tmp file store
+      }
+    }
+
+    try {
+      if (process.env.VERCEL && fs.existsSync(DB_WRITE_PATH)) {
+        const stat = fs.statSync(DB_WRITE_PATH);
+        if (stat.mtimeMs > this.lastDiskMtimeMs) {
+          const raw = fs.readFileSync(DB_WRITE_PATH, 'utf8');
+          this.applyDump(JSON.parse(raw));
+          this.lastDiskMtimeMs = stat.mtimeMs;
+        }
+      }
+    } catch {
+      // ignore read errors
+    }
+  }
+
+  public async saveChanges(): Promise<void> {
+    this.saveToDisk();
+    if (KV_URL && KV_TOKEN) {
+      try {
+        const serialized = JSON.stringify(this.serializeDump());
+        await fetch(`${KV_URL}/set/${KV_KEY}`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${KV_TOKEN}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(serialized),
+        });
+      } catch {
+        // Ignore transient remote sync failure
+      }
     }
   }
 
@@ -71,25 +171,8 @@ class DatabaseStore {
         : LOCAL_DB_PATH;
       if (fs.existsSync(readPath)) {
         const raw = fs.readFileSync(readPath, 'utf8');
-        const data = JSON.parse(raw);
-        if (data.users) {
-          data.users.forEach(([k, v]: [string, User]) => this.users.set(k, v));
-        }
-        if (data.complaints) {
-          data.complaints.forEach(([k, v]: [string, Complaint]) => this.complaints.set(k, v));
-        }
-        if (data.complaintStatusHistories) {
-          data.complaintStatusHistories.forEach(([k, v]: [string, ComplaintStatusHistory]) => this.complaintStatusHistories.set(k, v));
-        }
-        if (data.complaintAssignments) {
-          data.complaintAssignments.forEach(([k, v]: [string, ComplaintAssignment]) => this.complaintAssignments.set(k, v));
-        }
-        if (data.complaintImages) {
-          data.complaintImages.forEach(([k, v]: [string, ComplaintImage]) => this.complaintImages.set(k, v));
-        }
-        if (data.aiPredictions) {
-          data.aiPredictions.forEach(([k, v]: [string, AiPrediction]) => this.aiPredictions.set(k, v));
-        }
+        this.applyDump(JSON.parse(raw));
+        this.lastDiskMtimeMs = fs.statSync(readPath).mtimeMs;
       }
     } catch (err) {
       // fallback to initial seed

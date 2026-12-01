@@ -56,7 +56,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
     };
 
     db.users.set(newUser.id, newUser);
-    db.saveToDisk();
+    await db.saveChanges();
 
     const tokenPayload = {
       id: newUser.id,
